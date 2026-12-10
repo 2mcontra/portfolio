@@ -273,6 +273,8 @@ a.project:hover h3{color:var(--ember)}
 
 /* footer ---------------------------------------------------------- */
 footer{border-top:1px solid var(--line);padding-block:30px 40px}
+.foot a{color:var(--muted);text-decoration:none;transition:color .25s var(--ease)}
+.foot a:hover{color:var(--bone)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 @media (prefers-reduced-motion:reduce){
@@ -535,7 +537,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 40px}
 <footer>
   <div class="shell foot">
     <span class="mono">&copy; <span id="year">2026</span> Harisaran Vasu</span>
-    <span class="mono" data-i18n="foot.built">Built in Paris</span>
+    <span class="mono"><a href="/privacy.html" data-i18n="foot.privacy">Privacy</a>&nbsp; &middot; &nbsp;<span data-i18n="foot.built">Built in Paris</span></span>
   </div>
 </footer>
 
@@ -597,7 +599,8 @@ footer{border-top:1px solid var(--line);padding-block:30px 40px}
     'contact.email': 'E-mail',
     'contact.cv': 'Télécharger le CV',
 
-    'foot.built': 'Fait à Paris'
+    'foot.built': 'Fait à Paris',
+    'foot.privacy': 'Confidentialité'
   };
 
   /* ── the rack — EDIT this list to match your server ────────── */
