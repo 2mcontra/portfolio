@@ -6,6 +6,16 @@ no framework, no package.json. Two pages: `index.html` and `privacy.html`.
 The folder is `~/Projects/personal-site`, but the remote is **`2mcontra/portfolio`**
 (the repo kept its old name after the Next.js site it used to hold was replaced).
 
+## The design system is a skill
+
+`~/.claude/skills/contra-design/` holds this page's design system in
+reusable form — tokens, components, dashboard patterns and the font
+embedding script — so other sites, panels and tools match it. Invoke it
+with `/contra-design` or just ask for something "in my style".
+
+**This page is the source of truth.** If the skill and `index.html`
+disagree, fix the skill.
+
 ## Non-negotiables
 
 These came from the owner directly. Do not trade them away for convenience.
