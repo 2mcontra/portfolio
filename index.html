@@ -221,7 +221,6 @@ a.project:hover h3{color:var(--ember)}
           mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
 }
 .rack-track{display:flex;width:max-content;gap:10px;animation:slide 46s linear infinite}
-.rack:hover .rack-track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
 .svc{
   display:inline-flex;align-items:center;gap:9px;flex:none;
@@ -419,24 +418,22 @@ footer{border-top:1px solid var(--line);padding-block:30px 40px}
       <div>
         <h2 data-i18n="rack.h2">What's <em>running</em> at home.</h2>
         <p class="prose" style="margin-bottom:28px" data-i18n="rack.p">
-          A homelab in the corner of the room. It hosts my files, my media and my DNS &mdash;
-          and it goes down often enough to keep things interesting.
+          A homelab in the corner of the room. One small desktop running all of it in Docker
+          &mdash; media, files and backups &mdash; and it goes down often enough to stay interesting.
         </p>
       </div>
     </div>
 
-    <!-- EDIT: swap these for the services you actually run (script, bottom of file) -->
     <div class="rack" aria-label="Services running on my home server">
       <div class="rack-track" id="rackTrack"></div>
     </div>
 
     <div class="shell sec-grid" style="padding-block:18px 0">
       <span class="mono sec-label" aria-hidden="true"></span>
-      <!-- EDIT: describe your own setup -->
       <div class="rack-note">
         <span class="mono"><span class="pip" style="display:inline-block;margin-right:7px"></span><span data-i18n="rack.up">Up right now</span></span>
-        <span class="mono" data-i18n="rack.host">Proxmox host &nbsp;·&nbsp; Debian guests</span>
-        <span class="mono" data-i18n="rack.vpn">Behind WireGuard</span>
+        <span class="mono" data-i18n="rack.host">OptiPlex 3050 &nbsp;·&nbsp; Ubuntu Server &nbsp;·&nbsp; Docker</span>
+        <span class="mono" data-i18n="rack.vpn">Reached over Tailscale</span>
       </div>
     </div>
   </section>
@@ -577,10 +574,10 @@ footer{border-top:1px solid var(--line);padding-block:30px 40px}
 
     'rack.label': 'Le rack',
     'rack.h2': 'Ce qui <em>tourne</em> à la maison.',
-    'rack.p': "Un homelab dans un coin de la chambre. Il héberge mes fichiers, mes médias et mon DNS &mdash; et il tombe assez souvent pour que ça reste intéressant.",
+    'rack.p': "Un homelab dans un coin de la chambre. Un seul petit PC qui fait tourner tout ça dans Docker &mdash; médias, fichiers et sauvegardes &mdash; et il tombe assez souvent pour que ça reste intéressant.",
     'rack.up': 'En ligne',
-    'rack.host': 'Hôte Proxmox &nbsp;·&nbsp; Invités Debian',
-    'rack.vpn': 'Derrière WireGuard',
+    'rack.host': 'OptiPlex 3050 &nbsp;·&nbsp; Ubuntu Server &nbsp;·&nbsp; Docker',
+    'rack.vpn': 'Accessible via Tailscale',
 
     'off.label': 'Hors écran',
     'off.h2': 'Le reste de la <em>semaine</em>.',
@@ -603,19 +600,20 @@ footer{border-top:1px solid var(--line);padding-block:30px 40px}
     'foot.privacy': 'Confidentialité'
   };
 
-  /* ── the rack — EDIT this list to match your server ────────── */
+  /* ── the rack — what actually runs on contras-server ───────── */
   var services = [
-    ['Proxmox', 'hypervisor'], ['Pi-hole', 'dns'], ['Jellyfin', 'media'],
-    ['Nextcloud', 'files'], ['WireGuard', 'vpn'], ['Vaultwarden', 'secrets'],
-    ['Home Assistant', 'home'], ['Uptime Kuma', 'monitoring'], ['Grafana', 'dashboards'],
-    ['Portainer', 'containers'], ['Immich', 'photos'], ['Gitea', 'git'],
-    ['Nginx Proxy Manager', 'ingress'], ['Syncthing', 'sync']
+    ['Tailscale', 'mesh'], ['Glance', 'dashboard'], ['Jellyfin', 'media'],
+    ['Radarr', 'movies'], ['Prowlarr', 'indexers'], ['Seerr', 'requests'],
+    ['qBittorrent', 'downloads'], ['Samba', 'shares'], ['Filestash', 'files'],
+    ['rclone', 'storage'], ['Kopia', 'backups'], ['Uptime Kuma', 'monitoring'],
+    ['Dozzle', 'logs'], ['code-server', 'editor'], ['OpenSpeedTest', 'network']
   ];
   var KINDS_FR = {
-    hypervisor: 'hyperviseur', dns: 'dns', media: 'médias', files: 'fichiers',
-    vpn: 'vpn', secrets: 'secrets', home: 'maison', monitoring: 'supervision',
-    dashboards: 'tableaux', containers: 'conteneurs', photos: 'photos', git: 'git',
-    ingress: 'ingress', sync: 'synchro'
+    mesh: 'maillage', dashboard: 'tableau de bord', media: 'médias',
+    movies: 'films', indexers: 'indexeurs', requests: 'demandes',
+    downloads: 'téléchargements', shares: 'partages', files: 'fichiers',
+    storage: 'stockage', backups: 'sauvegardes', monitoring: 'supervision',
+    logs: 'journaux', editor: 'éditeur', network: 'réseau'
   };
 
   /* ── internet facts, both languages ─────────────────────────── */

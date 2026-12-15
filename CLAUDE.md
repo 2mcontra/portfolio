@@ -77,8 +77,11 @@ off the clock, trivia, elsewhere, footer.
 
 - **The rack** is an infinite CSS marquee of self-hosted services, built from a `services`
   array in the script and duplicated for the loop (the second copy is `aria-hidden`).
-  Pausing on hover. The list is **placeholder** — a generic homelab set, not the owner's
-  real services.
+  It must **keep scrolling under the cursor** — the owner asked for the hover-pause to go,
+  so do not reintroduce `animation-play-state: paused`. The list is real, as of
+  2026-12-15: what runs on `contras-server` (a Dell OptiPlex 3050, Ubuntu Server, Docker,
+  reached over Tailscale). Keep names and the one-word categories in step with the
+  server, and every category needs a `KINDS_FR` entry.
 - **Trivia** is a button cycling 60 true internet facts per language. A shuffled bag
   empties before refilling, so nothing repeats in a round. The fact index is preserved
   across a language switch — Fait 48 is Fact 48, translated. Both arrays must stay the
@@ -97,7 +100,6 @@ and must be rewritten first.** Its claim of "no third party" is load-bearing.
 
 ## Still placeholder
 
-- Services in the rack — waiting on the owner's real list
 - Three empty project slots
 - `resume.pdf` does not exist; both Résumé buttons 404 until it is added
 - The hero photo slot
