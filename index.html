@@ -199,7 +199,6 @@ a.project:hover{padding-left:14px}
 .project h3{font-size:clamp(19px,2.4vw,25px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
 a.project:hover h3{color:var(--ember)}
 .project .desc{grid-column:1/-1;color:var(--muted);font-size:15px;max-width:58ch;margin-top:2px}
-.project .desc code{font-family:var(--mono);font-size:.9em;color:var(--bone-dim)}
 .project .meta{display:flex;gap:8px;align-items:center;white-space:nowrap}
 .project .year{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted)}
 .tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -414,16 +413,7 @@ footer{border-top:1px solid var(--line);padding-block:30px 40px}
             <span class="tags"><span class="tag">Docker</span><span class="tag">Tailscale</span><span class="tag">Ubuntu Server</span><span class="tag">QEMU</span></span>
           </a>
 
-          <a class="project" href="https://github.com/2mcontra/claude-usage-tracker-linux" target="_blank" rel="noopener">
-            <h3>Claude Usage Tracker</h3>
-            <span class="meta"><span class="year">2026</span></span>
-            <p class="desc" data-i18n="work.tracker.desc">
-              A tray applet that keeps my Claude 5-hour and 7-day limits in the Ubuntu top bar,
-              colour-coded, so a limit never lands mid-flow. Python and GTK, installed as a
-              <code>.deb</code>.
-            </p>
-            <span class="tags"><span class="tag">Python</span><span class="tag">GTK</span><span class="tag">GNOME</span><span class="tag">MIT</span></span>
-          </a>
+          <div class="slot"><span class="num">02</span><span class="rule"></span><span class="num" data-i18n="work.soon">Project coming soon</span></div>
           <div class="slot"><span class="num">03</span><span class="rule"></span><span class="num" data-i18n="work.soon">Project coming soon</span></div>
 
         </div>
@@ -591,7 +581,6 @@ footer{border-top:1px solid var(--line);padding-block:30px 40px}
     'work.label': 'Projets',
     'work.h2': "Ce que j'ai <em>construit</em>.",
     'work.soon': 'Projet à venir',
-    'work.tracker.desc': "Un applet qui garde mes limites Claude &mdash; 5 heures et 7 jours &mdash; dans la barre du haut d'Ubuntu, avec un code couleur, pour qu'une limite ne tombe jamais en plein travail. Python et GTK, installé en paquet <code>.deb</code>.",
     'work.server.desc': "Quinze services dans Docker sur un Dell OptiPlex 3050 sous le bureau &mdash; médias, fichiers, sauvegardes, supervision. Accessible partout via Tailscale. C'est aussi là que je casse des choses exprès : des invités Windows et Kali dans QEMU pour le lab.",
 
     'rack.label': 'Le rack',
